@@ -43,7 +43,10 @@ async function checkAgenda() {
     .getByRole("button", { name: "Save Where your sixteen milliseconds go" })
     .click()
   await page.reload()
-  assert.equal(await page.getByText("Overlaps with").count(), 2)
+  // Saved sessions come from localStorage, so they show up after hydration.
+  const overlaps = page.getByText("Overlaps with")
+  await overlaps.nth(1).waitFor()
+  assert.equal(await overlaps.count(), 2)
 
   const download = page.waitForEvent("download")
   await page.getByRole("button", { name: "Export saved" }).click()
