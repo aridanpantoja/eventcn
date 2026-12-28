@@ -1,0 +1,63 @@
+---
+title: Session detail
+description: "One session with its time, room, abstract, speakers and links. Works on a page or in a dialog."
+---
+
+<BlockPreview name="session-detail" height={560} />
+
+## Installation
+
+<InstallCommand name="session-detail" />
+
+## Usage
+
+```tsx
+import { SessionDetail } from "@/components/eventcn/session-detail"
+```
+
+```tsx
+<SessionDetail
+  session={{
+    id: "clinic",
+    title: "Accessibility clinic",
+    start: "2027-10-09T11:15:00+01:00",
+    end: "2027-10-09T12:45:00+01:00",
+    room: "Loft",
+    speakerIds: ["ingrid"],
+    abstract: "Bring a screen from your product. We test it together.",
+  }}
+  speakers={[{ id: "ingrid", name: "Ingrid Solheim", role: "Accessibility lead" }]}
+  timeZone="Europe/Lisbon"
+/>
+```
+
+## On its own page
+
+Give the page its `h1` with `renderTitle`:
+
+```tsx
+<SessionDetail
+  session={session}
+  timeZone={event.timeZone}
+  renderTitle={(title, className) => <h1 className={className}>{title}</h1>}
+/>
+```
+
+## Props
+
+| Prop | Type | What it does |
+| ---- | ---- | ------------ |
+| `session` | `EventSession` | Blank lines in `abstract` split paragraphs. |
+| `speakers` | `EventSpeaker[]` | Matched by `speakerIds`. |
+| `tracks` | `EventTrack[]` | Used to show the track name. |
+| `timeZone` | `string` | The event's time zone, like `America/Belem`. |
+| `renderTitle` | `(title, className) => ReactNode` | Replaces the `h2`. |
+| `children` | `ReactNode` | Shown at the end, for actions. |
+| `locale` | `"en" \| "pt-BR"` | Language of the labels and dates. English by default. |
+| `labels` | `Partial<EventLabels>` | Replaces any label. See [Labels](/docs/labels). |
+
+Other props go to the root element.
+
+## Code
+
+<BlockSource name="session-detail" />

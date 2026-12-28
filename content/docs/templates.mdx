@@ -1,0 +1,33 @@
+---
+title: Templates
+description: Two complete event sites, each fed by one config file.
+---
+
+Both templates are for Next.js and use the same blocks with different themes. The events, people and organizations in them are made up.
+
+## Symposium
+
+An academic event in Portuguese, with a home page, `/programacao`, `/submissao` and `/edicoes`. [Open the demo](/templates/symposium).
+
+<InstallCommand name="template-symposium" />
+
+## Conference
+
+A two-track conference in English, with a home page and `/schedule`. [Open the demo](/templates/conference).
+
+<InstallCommand name="template-conference" />
+
+It's dark by default. If your project follows the system theme, set the default in `app/layout.tsx`:
+
+```tsx
+<ThemeProvider defaultTheme="dark">{children}</ThemeProvider>
+```
+
+## Make it yours
+
+1. Install the template in a new project. The CLI asks before it replaces `app/page.tsx`.
+2. Change `lib/event.config.ts`. Everything on the pages comes from there. See [Event config](/docs/event-config).
+3. Change the colors and fonts in `components/eventcn/<template>/theme.css` and `shell.tsx`.
+4. Reorder or remove sections in `components/eventcn/<template>/pages.tsx`.
+
+The gallery photos in the symposium come from Wikimedia Commons, credited in the viewer. Replace them with yours.

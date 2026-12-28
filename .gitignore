@@ -37,3 +37,8 @@ pnpm-debug.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# built from registry/ by `npm run registry`
+/public/r
+.registry-*
+.source

@@ -1,0 +1,39 @@
+---
+title: Countdown
+description: "Time until the event starts, then a live message, then a closing one."
+---
+
+<BlockPreview name="event-countdown" height={240} />
+
+## Installation
+
+<InstallCommand name="event-countdown" />
+
+## Usage
+
+```tsx
+import { EventCountdown } from "@/components/eventcn/event-countdown"
+```
+
+```tsx
+<EventCountdown
+  start="2027-10-08T09:00:00+01:00"
+  end="2027-10-09T18:00:00+01:00"
+/>
+```
+
+The numbers appear after the page loads in the browser, in space that is already reserved, so nothing jumps and the server never sends a wrong time.
+
+## Props
+
+| Prop | Type | What it does |
+| ---- | ---- | ------------ |
+| `start, end` | `string` | ISO dates with offset. Between them it says the event is happening, and after `end` that it's over. |
+| `locale` | `"en" \| "pt-BR"` | Language of the labels and dates. English by default. |
+| `labels` | `Partial<EventLabels>` | Replaces any label. See [Labels](/docs/labels). |
+
+Other props go to the root element.
+
+## Code
+
+<BlockSource name="event-countdown" />

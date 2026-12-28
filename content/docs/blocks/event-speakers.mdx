@@ -1,0 +1,47 @@
+---
+title: Speakers
+description: "A grid of speakers with photos, or poster tiles with their initials until the photos arrive."
+---
+
+<BlockPreview name="event-speakers" height={760} />
+
+## Installation
+
+<InstallCommand name="event-speakers" />
+
+## Usage
+
+```tsx
+import { EventSpeakers } from "@/components/eventcn/event-speakers"
+```
+
+```tsx
+<EventSpeakers
+  speakers={[
+    {
+      id: "ana",
+      name: "Ana Falcão",
+      role: "Design engineer",
+      organization: "Studio Norte",
+      image: { src: "/ana.webp", alt: "Ana Falcão", width: 800, height: 1000 },
+    },
+    { id: "kofi", name: "Kofi Mensah", role: "Staff engineer" },
+  ]}
+/>
+```
+
+## Props
+
+| Prop | Type | What it does |
+| ---- | ---- | ------------ |
+| `speakers` | `EventSpeaker[]` | Without `image`, a tile with the initials takes its place. |
+| `title` | `ReactNode` | Replaces the section title. |
+| `description` | `ReactNode` | A paragraph under the title. |
+| `locale` | `"en" \| "pt-BR"` | Language of the labels and dates. English by default. |
+| `labels` | `Partial<EventLabels>` | Replaces any label. See [Labels](/docs/labels). |
+
+Other props go to the root element.
+
+## Code
+
+<BlockSource name="event-speakers" />

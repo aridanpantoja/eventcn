@@ -1,0 +1,57 @@
+---
+title: Call for papers
+description: "Submission types, topics, templates and a button that goes away when the deadline passes."
+---
+
+<BlockPreview name="call-for-papers" height={860} />
+
+## Installation
+
+<InstallCommand name="call-for-papers" />
+
+## Usage
+
+```tsx
+import { CallForPapers } from "@/components/eventcn/call-for-papers"
+```
+
+```tsx
+<CallForPapers
+  description="Finished research and work in progress. Reviews are double-blind."
+  deadline="2027-03-01T23:59:00-03:00"
+  timeZone="America/Belem"
+  href="https://example.com/submit"
+  topics={["Computing education", "Accessibility"]}
+  types={[
+    {
+      title: "Full paper",
+      description: "Finished research, with results.",
+      length: "8 to 12 pages",
+    },
+  ]}
+  resources={[{ label: "LaTeX template", href: "/template.zip" }]}
+/>
+```
+
+The block links to the system you already use, like EasyChair, OpenReview or a form. It doesn't receive files.
+
+## Props
+
+| Prop | Type | What it does |
+| ---- | ---- | ------------ |
+| `deadline` | `string` | ISO date with offset. When it passes, the button goes away and the text changes. |
+| `timeZone` | `string` | The event's time zone, like `America/Belem`. |
+| `href` | `string` | Your form or submission system. |
+| `types` | `EventSubmissionType[]` | What people can submit. |
+| `topics` | `string[]` | Accepted topics. |
+| `resources` | `EventLink[]` | Templates, rules and guidelines. |
+| `title` | `ReactNode` | Replaces the section title. |
+| `description` | `ReactNode` | A paragraph under the title. |
+| `locale` | `"en" \| "pt-BR"` | Language of the labels and dates. English by default. |
+| `labels` | `Partial<EventLabels>` | Replaces any label. See [Labels](/docs/labels). |
+
+Other props go to the root element.
+
+## Code
+
+<BlockSource name="call-for-papers" />

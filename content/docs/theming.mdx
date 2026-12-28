@@ -1,0 +1,34 @@
+---
+title: Theming
+description: Your shadcn/ui theme, plus five variables for big type.
+---
+
+Blocks use the shadcn/ui color variables, so they follow your theme and dark mode. `--primary` carries the most weight: it fills the hero, the speaker tiles and the venue.
+
+## Display type
+
+Titles use the `event-display` utility, which the core adds to your CSS. Change it with variables:
+
+```css
+:root {
+  --event-display-font: "Gloock", serif;
+  --event-display-weight: 400;
+  --event-display-tracking: -0.02em;
+  --event-display-leading: 1.02;
+}
+```
+
+Without them, titles use your sans font in bold.
+
+## One theme per event
+
+The templates scope their variables to an attribute, so two events can live in the same site:
+
+```css
+[data-event-theme="symposium"] {
+  --primary: oklch(0.43 0.19 258);
+  --radius: 0rem;
+}
+```
+
+UI SDK renders dialogs in place, next to what opened them, so they follow the scope as well.

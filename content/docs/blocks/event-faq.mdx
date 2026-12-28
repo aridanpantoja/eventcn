@@ -1,0 +1,43 @@
+---
+title: FAQ
+description: "Questions and answers that open in place."
+---
+
+<BlockPreview name="event-faq" height={440} />
+
+## Installation
+
+<InstallCommand name="event-faq" />
+
+## Usage
+
+```tsx
+import { EventFaq } from "@/components/eventcn/event-faq"
+```
+
+```tsx
+<EventFaq
+  questions={[
+    {
+      question: "Will the talks be recorded?",
+      answer: "Yes, and published with captions within a month.",
+    },
+  ]}
+/>
+```
+
+## Props
+
+| Prop | Type | What it does |
+| ---- | ---- | ------------ |
+| `questions` | `EventQuestion[]` | Each one has a `question` and an `answer`. |
+| `title` | `ReactNode` | Replaces the section title. |
+| `description` | `ReactNode` | A paragraph under the title. |
+| `locale` | `"en" \| "pt-BR"` | Language of the labels and dates. English by default. |
+| `labels` | `Partial<EventLabels>` | Replaces any label. See [Labels](/docs/labels). |
+
+Other props go to the root element.
+
+## Code
+
+<BlockSource name="event-faq" />

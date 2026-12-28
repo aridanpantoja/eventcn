@@ -1,0 +1,477 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "eventcn",
+  "homepage": "https://eventcn.vercel.app",
+  "items": [
+    {
+      "type": "registry:lib",
+      "name": "event-core",
+      "title": "Core",
+      "description": "Types, labels in English and Portuguese, date helpers and the section every block uses.",
+      "files": [
+        {
+          "path": "registry/default/lib/eventcn/types.ts",
+          "type": "registry:lib",
+          "target": "@lib/eventcn/types.ts"
+        },
+        {
+          "path": "registry/default/lib/eventcn/labels.ts",
+          "type": "registry:lib",
+          "target": "@lib/eventcn/labels.ts"
+        },
+        {
+          "path": "registry/default/lib/eventcn/utils.ts",
+          "type": "registry:lib",
+          "target": "@lib/eventcn/utils.ts"
+        },
+        {
+          "path": "registry/default/hooks/eventcn/use-now.ts",
+          "type": "registry:hook",
+          "target": "@hooks/eventcn/use-now.ts"
+        },
+        {
+          "path": "registry/default/hooks/eventcn/use-saved-sessions.ts",
+          "type": "registry:hook",
+          "target": "@hooks/eventcn/use-saved-sessions.ts"
+        },
+        {
+          "path": "registry/default/components/eventcn/event-section.tsx",
+          "type": "registry:component",
+          "target": "@components/eventcn/event-section.tsx"
+        }
+      ],
+      "css": {
+        "@utility event-display": {
+          "font-family": "var(--event-display-font, var(--font-sans))",
+          "font-weight": "var(--event-display-weight, 700)",
+          "letter-spacing": "var(--event-display-tracking, -0.03em)",
+          "line-height": "var(--event-display-leading, 1)"
+        }
+      }
+    },
+    {
+      "type": "registry:block",
+      "name": "event-hero",
+      "title": "Hero",
+      "description": "A poster with the event's name, dates, place and main actions, plus a slot for your own art.",
+      "registryDependencies": [
+        "button",
+        "aridanpantoja/eventcn/event-core"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/eventcn/event-hero.tsx",
+          "type": "registry:component",
+          "target": "@components/eventcn/event-hero.tsx"
+        }
+      ],
+      "categories": [
+        "events"
+      ]
+    },
+    {
+      "type": "registry:block",
+      "name": "event-countdown",
+      "title": "Countdown",
+      "description": "Time until the event starts, then a live message, then a closing one.",
+      "registryDependencies": [
+        "aridanpantoja/eventcn/event-core"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/eventcn/event-countdown.tsx",
+          "type": "registry:component",
+          "target": "@components/eventcn/event-countdown.tsx"
+        }
+      ],
+      "categories": [
+        "events"
+      ]
+    },
+    {
+      "type": "registry:block",
+      "name": "event-agenda",
+      "title": "Agenda",
+      "description": "Days in tabs, parallel sessions, track filters, search, saved sessions with overlap warnings, local time and calendar export.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "dialog",
+        "input",
+        "switch",
+        "tabs",
+        "toggle",
+        "toggle-group",
+        "aridanpantoja/eventcn/event-core",
+        "aridanpantoja/eventcn/session-detail"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/eventcn/event-agenda.tsx",
+          "type": "registry:component",
+          "target": "@components/eventcn/event-agenda.tsx"
+        }
+      ],
+      "categories": [
+        "events"
+      ]
+    },
+    {
+      "type": "registry:block",
+      "name": "session-detail",
+      "title": "Session detail",
+      "description": "One session with its time, room, abstract, speakers and links. Works on a page or in a dialog.",
+      "registryDependencies": [
+        "aridanpantoja/eventcn/event-core"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/eventcn/session-detail.tsx",
+          "type": "registry:component",
+          "target": "@components/eventcn/session-detail.tsx"
+        }
+      ],
+      "categories": [
+        "events"
+      ]
+    },
+    {
+      "type": "registry:block",
+      "name": "event-speakers",
+      "title": "Speakers",
+      "description": "A grid of speakers with photos, or poster tiles with their initials until the photos arrive.",
+      "registryDependencies": [
+        "aridanpantoja/eventcn/event-core"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/eventcn/event-speakers.tsx",
+          "type": "registry:component",
+          "target": "@components/eventcn/event-speakers.tsx"
+        }
+      ],
+      "categories": [
+        "events"
+      ]
+    },
+    {
+      "type": "registry:block",
+      "name": "event-gallery",
+      "title": "Gallery",
+      "description": "Photos from past editions, filtered by album, with a full screen viewer for keyboard and touch.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "dialog",
+        "toggle-group",
+        "aridanpantoja/eventcn/event-core"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/eventcn/event-gallery.tsx",
+          "type": "registry:component",
+          "target": "@components/eventcn/event-gallery.tsx"
+        }
+      ],
+      "categories": [
+        "events"
+      ]
+    },
+    {
+      "type": "registry:block",
+      "name": "call-for-papers",
+      "title": "Call for papers",
+      "description": "Submission types, topics, templates and a button that goes away when the deadline passes.",
+      "registryDependencies": [
+        "button",
+        "aridanpantoja/eventcn/event-core"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/eventcn/call-for-papers.tsx",
+          "type": "registry:component",
+          "target": "@components/eventcn/call-for-papers.tsx"
+        }
+      ],
+      "categories": [
+        "events"
+      ]
+    },
+    {
+      "type": "registry:block",
+      "name": "important-dates",
+      "title": "Important dates",
+      "description": "Deadlines in order, with the next one marked and extended ones struck through.",
+      "registryDependencies": [
+        "badge",
+        "aridanpantoja/eventcn/event-core"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/eventcn/important-dates.tsx",
+          "type": "registry:component",
+          "target": "@components/eventcn/important-dates.tsx"
+        }
+      ],
+      "categories": [
+        "events"
+      ]
+    },
+    {
+      "type": "registry:block",
+      "name": "event-committee",
+      "title": "Committee",
+      "description": "Organizing, scientific and student committees with roles and affiliations.",
+      "registryDependencies": [
+        "aridanpantoja/eventcn/event-core"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/eventcn/event-committee.tsx",
+          "type": "registry:component",
+          "target": "@components/eventcn/event-committee.tsx"
+        }
+      ],
+      "categories": [
+        "events"
+      ]
+    },
+    {
+      "type": "registry:block",
+      "name": "event-tickets",
+      "title": "Tickets",
+      "description": "Ticket types with prices, what they include and whether they're on sale.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "aridanpantoja/eventcn/event-core"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/eventcn/event-tickets.tsx",
+          "type": "registry:component",
+          "target": "@components/eventcn/event-tickets.tsx"
+        }
+      ],
+      "categories": [
+        "events"
+      ]
+    },
+    {
+      "type": "registry:block",
+      "name": "event-venue",
+      "title": "Venue",
+      "description": "The address, how to get there, accessibility and an optional map.",
+      "registryDependencies": [
+        "button",
+        "aridanpantoja/eventcn/event-core"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/eventcn/event-venue.tsx",
+          "type": "registry:component",
+          "target": "@components/eventcn/event-venue.tsx"
+        }
+      ],
+      "categories": [
+        "events"
+      ]
+    },
+    {
+      "type": "registry:block",
+      "name": "event-sponsors",
+      "title": "Sponsors",
+      "description": "Sponsors by tier, as logos or names, with a link for new ones.",
+      "registryDependencies": [
+        "button",
+        "aridanpantoja/eventcn/event-core"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/eventcn/event-sponsors.tsx",
+          "type": "registry:component",
+          "target": "@components/eventcn/event-sponsors.tsx"
+        }
+      ],
+      "categories": [
+        "events"
+      ]
+    },
+    {
+      "type": "registry:block",
+      "name": "event-faq",
+      "title": "FAQ",
+      "description": "Questions and answers that open in place.",
+      "registryDependencies": [
+        "accordion",
+        "aridanpantoja/eventcn/event-core"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/eventcn/event-faq.tsx",
+          "type": "registry:component",
+          "target": "@components/eventcn/event-faq.tsx"
+        }
+      ],
+      "categories": [
+        "events"
+      ]
+    },
+    {
+      "type": "registry:block",
+      "name": "template-symposium",
+      "title": "Symposium",
+      "description": "An academic event in Portuguese: four pages with submissions, deadlines, committee and past editions.",
+      "dependencies": [
+        "lucide-react",
+        "next-themes"
+      ],
+      "registryDependencies": [
+        "button",
+        "aridanpantoja/eventcn/call-for-papers",
+        "aridanpantoja/eventcn/event-agenda",
+        "aridanpantoja/eventcn/event-committee",
+        "aridanpantoja/eventcn/event-countdown",
+        "aridanpantoja/eventcn/event-faq",
+        "aridanpantoja/eventcn/event-gallery",
+        "aridanpantoja/eventcn/event-hero",
+        "aridanpantoja/eventcn/event-speakers",
+        "aridanpantoja/eventcn/event-sponsors",
+        "aridanpantoja/eventcn/event-tickets",
+        "aridanpantoja/eventcn/event-venue",
+        "aridanpantoja/eventcn/important-dates",
+        "aridanpantoja/eventcn/event-core"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/eventcn/mode-toggle.tsx",
+          "type": "registry:component",
+          "target": "@components/eventcn/mode-toggle.tsx"
+        },
+        {
+          "path": "registry/symposium/app/edicoes/page.tsx",
+          "type": "registry:page",
+          "target": "app/edicoes/page.tsx"
+        },
+        {
+          "path": "registry/symposium/app/page.tsx",
+          "type": "registry:page",
+          "target": "app/page.tsx"
+        },
+        {
+          "path": "registry/symposium/app/programacao/page.tsx",
+          "type": "registry:page",
+          "target": "app/programacao/page.tsx"
+        },
+        {
+          "path": "registry/symposium/app/submissao/page.tsx",
+          "type": "registry:page",
+          "target": "app/submissao/page.tsx"
+        },
+        {
+          "path": "registry/symposium/components/eventcn/symposium/pages.tsx",
+          "type": "registry:component",
+          "target": "@components/eventcn/symposium/pages.tsx"
+        },
+        {
+          "path": "registry/symposium/components/eventcn/symposium/shell.tsx",
+          "type": "registry:component",
+          "target": "@components/eventcn/symposium/shell.tsx"
+        },
+        {
+          "path": "registry/symposium/components/eventcn/symposium/theme.css",
+          "type": "registry:file",
+          "target": "@components/eventcn/symposium/theme.css"
+        },
+        {
+          "path": "registry/symposium/components/eventcn/symposium/tide.tsx",
+          "type": "registry:component",
+          "target": "@components/eventcn/symposium/tide.tsx"
+        },
+        {
+          "path": "registry/symposium/lib/event.config.ts",
+          "type": "registry:lib",
+          "target": "@lib/event.config.ts"
+        }
+      ],
+      "categories": [
+        "events",
+        "templates"
+      ]
+    },
+    {
+      "type": "registry:block",
+      "name": "template-conference",
+      "title": "Conference",
+      "description": "A two-track conference in English: a home page and a schedule, dark by default.",
+      "dependencies": [
+        "lucide-react",
+        "next-themes"
+      ],
+      "registryDependencies": [
+        "button",
+        "aridanpantoja/eventcn/event-agenda",
+        "aridanpantoja/eventcn/event-countdown",
+        "aridanpantoja/eventcn/event-faq",
+        "aridanpantoja/eventcn/event-hero",
+        "aridanpantoja/eventcn/event-speakers",
+        "aridanpantoja/eventcn/event-sponsors",
+        "aridanpantoja/eventcn/event-tickets",
+        "aridanpantoja/eventcn/event-venue",
+        "aridanpantoja/eventcn/event-core"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/eventcn/mode-toggle.tsx",
+          "type": "registry:component",
+          "target": "@components/eventcn/mode-toggle.tsx"
+        },
+        {
+          "path": "registry/conference/app/page.tsx",
+          "type": "registry:page",
+          "target": "app/page.tsx"
+        },
+        {
+          "path": "registry/conference/app/schedule/page.tsx",
+          "type": "registry:page",
+          "target": "app/schedule/page.tsx"
+        },
+        {
+          "path": "registry/conference/components/eventcn/conference/overlap.tsx",
+          "type": "registry:component",
+          "target": "@components/eventcn/conference/overlap.tsx"
+        },
+        {
+          "path": "registry/conference/components/eventcn/conference/pages.tsx",
+          "type": "registry:component",
+          "target": "@components/eventcn/conference/pages.tsx"
+        },
+        {
+          "path": "registry/conference/components/eventcn/conference/shell.tsx",
+          "type": "registry:component",
+          "target": "@components/eventcn/conference/shell.tsx"
+        },
+        {
+          "path": "registry/conference/components/eventcn/conference/theme.css",
+          "type": "registry:file",
+          "target": "@components/eventcn/conference/theme.css"
+        },
+        {
+          "path": "registry/conference/lib/event.config.ts",
+          "type": "registry:lib",
+          "target": "@lib/event.config.ts"
+        }
+      ],
+      "categories": [
+        "events",
+        "templates"
+      ]
+    }
+  ]
+}

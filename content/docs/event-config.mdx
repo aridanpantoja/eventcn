@@ -1,0 +1,41 @@
+---
+title: Event config
+description: One typed file with everything about the event.
+---
+
+Templates read `lib/event.config.ts`. Blocks don't: they only take props, so you can use one without the file, or feed them from a CMS.
+
+```ts title="lib/event.config.ts"
+import type { EventConfig } from "@/lib/eventcn/types"
+
+export const event: EventConfig = {
+  name: "Overlap 2027",
+  description: "Two days for people who design and build interfaces.",
+  locale: "en",
+  timeZone: "Europe/Lisbon",
+  start: "2027-10-08T09:00:00+01:00",
+  end: "2027-10-09T18:00:00+01:00",
+  venue: {
+    name: "Warehouse Seven",
+    address: "Dock Street 7",
+    city: "Lisbon, Portugal",
+  },
+  tracks: [],
+  sessions: [],
+  speakers: [],
+}
+```
+
+## Dates
+
+Write every date in ISO 8601 with its offset, like `2027-10-08T09:00:00+01:00`. Without the offset, the time would depend on the computer that builds the site.
+
+`timeZone` is an IANA name. Blocks use it to show times and to split sessions into days.
+
+## Optional sections
+
+Leave out what your event doesn't have: `deadlines`, `submission`, `committee`, `sponsors`, `tickets`, `questions` and `photos` are optional, and the templates skip their sections.
+
+## A site in a subfolder
+
+Set `basePath` when the event lives at a path like `/2027`. The templates add it to their links. Move the pages to that folder too.

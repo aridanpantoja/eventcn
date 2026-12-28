@@ -1,0 +1,57 @@
+---
+title: Hero
+description: "A poster with the event's name, dates, place and main actions, plus a slot for your own art."
+---
+
+<BlockPreview name="event-hero" height={560} />
+
+## Installation
+
+<InstallCommand name="event-hero" />
+
+## Usage
+
+```tsx
+import { EventHero } from "@/components/eventcn/event-hero"
+```
+
+```tsx
+<EventHero
+  title="A frontend conference in Lisbon"
+  description="Two days for people who design and build interfaces."
+  start="2027-10-08T09:00:00+01:00"
+  end="2027-10-09T18:00:00+01:00"
+  timeZone="Europe/Lisbon"
+  location="Warehouse Seven"
+  actions={[
+    { label: "Get a ticket", href: "#tickets" },
+    { label: "See the schedule", href: "/schedule" },
+  ]}
+/>
+```
+
+## Your own art
+
+Pass anything to `art`: an SVG, a photo, a canvas. It sits behind the text, so keep the top left and the bottom calm. The two templates draw theirs in SVG.
+
+```tsx
+<EventHero art={<img src="/crowd.webp" alt="" className="size-full object-cover" />} />
+```
+
+## Props
+
+| Prop | Type | What it does |
+| ---- | ---- | ------------ |
+| `title` | `ReactNode` | The page's `h1`. Say what the event is and where. |
+| `start, end` | `string` | ISO dates with offset. |
+| `timeZone` | `string` | The event's time zone, like `America/Belem`. |
+| `location` | `string` | Shown under the dates. |
+| `actions` | `EventLink[]` | The first one is the main action. |
+| `art` | `ReactNode` | Fills the poster behind the text. Hidden from screen readers. |
+| `locale` | `"en" \| "pt-BR"` | Language of the labels and dates. English by default. |
+
+Other props go to the root element.
+
+## Code
+
+<BlockSource name="event-hero" />

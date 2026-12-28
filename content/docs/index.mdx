@@ -1,0 +1,38 @@
+---
+title: Getting started
+description: Blocks and templates for event websites that you copy into your project and own.
+---
+
+eventcn is a [shadcn/ui](https://ui.shadcn.com) registry. The CLI writes the code into your project, and from there it's yours to change.
+
+## Start a project
+
+The blocks use the UI SDK version of shadcn/ui, so choose it when you create the project:
+
+```bash
+npx shadcn@latest init -b ui-sdk
+```
+
+UI SDK is in beta. Read [what that means](/docs/ui-sdk) before a launch.
+
+## Add a block
+
+<InstallCommand name="event-agenda" />
+
+The CLI also brings the shadcn/ui components the block needs, and a small core with types, labels and date helpers.
+
+## Or start from a template
+
+<InstallCommand name="template-symposium" />
+
+A template writes whole pages. Use it in a new project, because it replaces `app/page.tsx`. See [Templates](/docs/templates).
+
+## Where the files go
+
+```text
+components/eventcn/   the blocks
+hooks/eventcn/        current time and saved sessions
+lib/eventcn/          types, labels and date helpers
+```
+
+Blocks are plain React, with no Next.js imports. They also work with Vite, TanStack Start and React Router.

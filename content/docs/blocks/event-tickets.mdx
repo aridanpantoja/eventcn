@@ -1,0 +1,51 @@
+---
+title: Tickets
+description: "Ticket types with prices, what they include and whether they're on sale."
+---
+
+<BlockPreview name="event-tickets" height={700} />
+
+## Installation
+
+<InstallCommand name="event-tickets" />
+
+## Usage
+
+```tsx
+import { EventTickets } from "@/components/eventcn/event-tickets"
+```
+
+```tsx
+<EventTickets
+  currency="EUR"
+  tickets={[
+    {
+      id: "student",
+      name: "Student",
+      price: 60,
+      includes: ["Talks on both stages", "Lunch and coffee"],
+      href: "https://example.com/tickets/student",
+    },
+    { id: "early", name: "Early bird", price: 170, status: "sold-out" },
+  ]}
+/>
+```
+
+Each ticket links to where you sell it. The block doesn't take payments.
+
+## Props
+
+| Prop | Type | What it does |
+| ---- | ---- | ------------ |
+| `tickets` | `EventTicket[]` | A price of `0` is shown as free. `status` is `available`, `soon` or `sold-out`. |
+| `currency` | `string` | ISO 4217 code, like `BRL`. |
+| `title` | `ReactNode` | Replaces the section title. |
+| `description` | `ReactNode` | A paragraph under the title. |
+| `locale` | `"en" \| "pt-BR"` | Language of the labels and dates. English by default. |
+| `labels` | `Partial<EventLabels>` | Replaces any label. See [Labels](/docs/labels). |
+
+Other props go to the root element.
+
+## Code
+
+<BlockSource name="event-tickets" />

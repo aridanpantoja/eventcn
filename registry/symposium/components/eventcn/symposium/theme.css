@@ -1,0 +1,86 @@
+/* One ink on pale paper, like a poster printed in a single color. */
+[data-event-theme="symposium"] {
+  color-scheme: light;
+  --background: oklch(0.985 0.006 235);
+  --foreground: oklch(0.25 0.075 258);
+  --card: oklch(0.985 0.006 235);
+  --card-foreground: oklch(0.25 0.075 258);
+  --popover: oklch(0.985 0.006 235);
+  --popover-foreground: oklch(0.25 0.075 258);
+  --primary: oklch(0.43 0.19 258);
+  --primary-foreground: oklch(0.985 0.006 235);
+  --secondary: oklch(0.93 0.03 240);
+  --secondary-foreground: oklch(0.25 0.075 258);
+  --muted: oklch(0.94 0.018 240);
+  --muted-foreground: oklch(0.46 0.06 255);
+  --accent: oklch(0.93 0.03 240);
+  --accent-foreground: oklch(0.25 0.075 258);
+  --destructive: oklch(0.5 0.19 25);
+  --border: oklch(0.43 0.19 258 / 35%);
+  --input: oklch(0.43 0.19 258 / 45%);
+  --ring: oklch(0.43 0.19 258);
+  --radius: 0rem;
+
+  --font-sans: var(--font-symposium-text), ui-sans-serif, sans-serif;
+  --event-display-font: var(--font-symposium-display), ui-serif, serif;
+  --event-display-weight: 400;
+  --event-display-tracking: -0.02em;
+  --event-display-leading: 1.02;
+}
+
+.dark [data-event-theme="symposium"] {
+  color-scheme: dark;
+  --background: oklch(0.2 0.055 258);
+  --foreground: oklch(0.95 0.02 235);
+  --card: oklch(0.2 0.055 258);
+  --card-foreground: oklch(0.95 0.02 235);
+  --popover: oklch(0.24 0.065 258);
+  --popover-foreground: oklch(0.95 0.02 235);
+  --primary: oklch(0.8 0.1 235);
+  --primary-foreground: oklch(0.2 0.055 258);
+  --secondary: oklch(0.29 0.075 258);
+  --secondary-foreground: oklch(0.95 0.02 235);
+  --muted: oklch(0.27 0.065 258);
+  --muted-foreground: oklch(0.78 0.045 240);
+  --accent: oklch(0.29 0.075 258);
+  --accent-foreground: oklch(0.95 0.02 235);
+  --destructive: oklch(0.78 0.13 25);
+  --border: oklch(0.8 0.1 235 / 32%);
+  --input: oklch(0.8 0.1 235 / 45%);
+  --ring: oklch(0.8 0.1 235);
+}
+
+@keyframes symposium-tide {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* The lines fade out where the text sits. */
+.symposium-tide {
+  mask-image:
+    linear-gradient(to bottom, black 55%, transparent 74%),
+    linear-gradient(to right, transparent 5%, black 60%);
+  mask-composite: intersect;
+}
+
+@media (max-width: 48rem) {
+  .symposium-tide {
+    mask-image: linear-gradient(to bottom, black 35%, transparent 52%);
+  }
+}
+
+.symposium-tide path {
+  stroke-dasharray: 1;
+  animation: symposium-tide 1.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--line) * 35ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .symposium-tide path {
+    animation: none;
+  }
+}

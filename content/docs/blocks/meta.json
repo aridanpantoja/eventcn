@@ -1,0 +1,18 @@
+{
+  "title": "Blocks",
+  "pages": [
+    "event-hero",
+    "event-countdown",
+    "event-agenda",
+    "session-detail",
+    "event-speakers",
+    "event-gallery",
+    "call-for-papers",
+    "important-dates",
+    "event-committee",
+    "event-tickets",
+    "event-venue",
+    "event-sponsors",
+    "event-faq"
+  ]
+}

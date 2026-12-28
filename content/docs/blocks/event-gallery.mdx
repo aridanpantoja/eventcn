@@ -1,0 +1,55 @@
+---
+title: Gallery
+description: "Photos from past editions, filtered by album, with a full screen viewer for keyboard and touch."
+---
+
+<BlockPreview name="event-gallery" height={760} />
+
+## Installation
+
+<InstallCommand name="event-gallery" />
+
+## Usage
+
+```tsx
+import { EventGallery } from "@/components/eventcn/event-gallery"
+```
+
+```tsx
+<EventGallery
+  photos={[
+    {
+      id: "posters",
+      album: "2026",
+      src: "/posters.webp",
+      alt: "A crowded poster session seen from above",
+      width: 960,
+      height: 720,
+      caption: "Poster session",
+      credit: { label: "Your photographer", href: "https://example.com" },
+    },
+  ]}
+/>
+```
+
+## In the viewer
+
+Left and right arrows change the photo, Home and End go to the first and last, Escape closes. On touch screens, swipe. Focus goes back to the photo that opened it.
+
+Always set the real `width` and `height`: the page keeps the space while photos load.
+
+## Props
+
+| Prop | Type | What it does |
+| ---- | ---- | ------------ |
+| `photos` | `EventPhoto[]` | `album` can be an edition, a day or a room. Two or more albums show the filter. |
+| `title` | `ReactNode` | Replaces the section title. |
+| `description` | `ReactNode` | A paragraph under the title. |
+| `locale` | `"en" \| "pt-BR"` | Language of the labels and dates. English by default. |
+| `labels` | `Partial<EventLabels>` | Replaces any label. See [Labels](/docs/labels). |
+
+Other props go to the root element.
+
+## Code
+
+<BlockSource name="event-gallery" />

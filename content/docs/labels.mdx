@@ -1,0 +1,27 @@
+---
+title: Labels
+description: English and Portuguese out of the box, and any label can change.
+---
+
+Set `locale` to `"en"` or `"pt-BR"`. It changes the labels and how dates and prices are written.
+
+```tsx
+<EventSpeakers speakers={speakers} locale="pt-BR" />
+```
+
+## Change a label
+
+```tsx
+<EventTickets
+  tickets={tickets}
+  currency="BRL"
+  locale="pt-BR"
+  labels={{ getTicket: "Comprar" }}
+/>
+```
+
+Some labels are functions, like `overlapsWith`. Those can't go from a server component to a client one, such as the agenda or the gallery. Change them in `lib/eventcn/labels.ts` instead.
+
+## Add a language
+
+Add its code to `EventLocale` in `lib/eventcn/types.ts` and its labels in `lib/eventcn/labels.ts`. TypeScript points out the ones that are missing.

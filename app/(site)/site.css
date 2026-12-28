@@ -1,0 +1,16 @@
+@import "../globals.css";
+@import "fumadocs-ui/css/shadcn.css";
+@import "fumadocs-ui/css/preset.css";
+
+/* The defaults miss 4.5:1 on the sidebar and in code comments. */
+:root {
+  --muted-foreground: oklch(0.5 0 0);
+}
+
+.dark {
+  --muted-foreground: oklch(0.708 0 0);
+}
+
+.dark .shiki span[style*="#6A737D" i] {
+  color: oklch(0.708 0 0) !important;
+}

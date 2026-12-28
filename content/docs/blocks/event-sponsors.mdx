@@ -1,0 +1,45 @@
+---
+title: Sponsors
+description: "Sponsors by tier, as logos or names, with a link for new ones."
+---
+
+<BlockPreview name="event-sponsors" height={560} />
+
+## Installation
+
+<InstallCommand name="event-sponsors" />
+
+## Usage
+
+```tsx
+import { EventSponsors } from "@/components/eventcn/event-sponsors"
+```
+
+```tsx
+<EventSponsors
+  tiers={[
+    { title: "Hosts", size: "lg", sponsors: [{ name: "Lantern", href: "https://example.com" }] },
+    { title: "Partners", size: "sm", sponsors: [{ name: "Openfield", logo: <OpenfieldLogo /> }] },
+  ]}
+  action={{ label: "Become a sponsor", href: "mailto:hi@example.com" }}
+/>
+```
+
+Pass an SVG with `fill="currentColor"` as `logo` so it follows the theme and the hover. The name becomes its accessible label.
+
+## Props
+
+| Prop | Type | What it does |
+| ---- | ---- | ------------ |
+| `tiers` | `EventSponsorTier[]` | `size` is `lg`, `md` or `sm`. |
+| `action` | `EventLink` | A link for new sponsors. |
+| `title` | `ReactNode` | Replaces the section title. |
+| `description` | `ReactNode` | A paragraph under the title. |
+| `locale` | `"en" \| "pt-BR"` | Language of the labels and dates. English by default. |
+| `labels` | `Partial<EventLabels>` | Replaces any label. See [Labels](/docs/labels). |
+
+Other props go to the root element.
+
+## Code
+
+<BlockSource name="event-sponsors" />

@@ -1,0 +1,45 @@
+---
+title: Committee
+description: "Organizing, scientific and student committees with roles and affiliations."
+---
+
+<BlockPreview name="event-committee" height={520} />
+
+## Installation
+
+<InstallCommand name="event-committee" />
+
+## Usage
+
+```tsx
+import { EventCommittee } from "@/components/eventcn/event-committee"
+```
+
+```tsx
+<EventCommittee
+  groups={[
+    {
+      title: "Scientific committee",
+      members: [
+        { name: "Lúcia Tavares", role: "Chair", affiliation: "Estuary University" },
+      ],
+    },
+  ]}
+/>
+```
+
+## Props
+
+| Prop | Type | What it does |
+| ---- | ---- | ------------ |
+| `groups` | `EventCommitteeGroup[]` | Members can have a `role`, an `affiliation` and an `href`. |
+| `title` | `ReactNode` | Replaces the section title. |
+| `description` | `ReactNode` | A paragraph under the title. |
+| `locale` | `"en" \| "pt-BR"` | Language of the labels and dates. English by default. |
+| `labels` | `Partial<EventLabels>` | Replaces any label. See [Labels](/docs/labels). |
+
+Other props go to the root element.
+
+## Code
+
+<BlockSource name="event-committee" />

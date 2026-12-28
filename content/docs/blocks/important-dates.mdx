@@ -1,0 +1,47 @@
+---
+title: Important dates
+description: "Deadlines in order, with the next one marked and extended ones struck through."
+---
+
+<BlockPreview name="important-dates" height={480} />
+
+## Installation
+
+<InstallCommand name="important-dates" />
+
+## Usage
+
+```tsx
+import { ImportantDates } from "@/components/eventcn/important-dates"
+```
+
+```tsx
+<ImportantDates
+  timeZone="America/Belem"
+  dates={[
+    {
+      id: "submission",
+      title: "Paper submission",
+      date: "2027-03-01T23:59:00-03:00",
+      previousDate: "2027-02-15T23:59:00-03:00",
+    },
+  ]}
+/>
+```
+
+## Props
+
+| Prop | Type | What it does |
+| ---- | ---- | ------------ |
+| `dates` | `EventDeadline[]` | In any order. Set `previousDate` when you extend a deadline. |
+| `timeZone` | `string` | The event's time zone, like `America/Belem`. |
+| `title` | `ReactNode` | Replaces the section title. |
+| `description` | `ReactNode` | A paragraph under the title. |
+| `locale` | `"en" \| "pt-BR"` | Language of the labels and dates. English by default. |
+| `labels` | `Partial<EventLabels>` | Replaces any label. See [Labels](/docs/labels). |
+
+Other props go to the root element.
+
+## Code
+
+<BlockSource name="important-dates" />

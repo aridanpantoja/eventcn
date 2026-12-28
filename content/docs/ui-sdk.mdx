@@ -1,0 +1,20 @@
+---
+title: UI SDK
+description: The component base behind eventcn, and what its beta means for your site.
+---
+
+[UI SDK](https://ui-sdk.dev) handles the behavior under the tabs, dialogs, toggles and accordion: focus, keyboard and ARIA. shadcn/ui offers it as a base next to Base UI and Radix.
+
+## It's in beta
+
+UI SDK's API can change between versions. Pin the exact version in your project:
+
+```bash
+npm install --save-exact @ui-sdk/react@0.1.0-beta.26 @ui-sdk/core@0.1.0-beta.26
+```
+
+eventcn is tested against `0.1.0-beta.26`. Blocks never import UI SDK. They use your `components/ui` files, so a change in UI SDK is fixed there.
+
+## Base UI and Radix
+
+Most blocks only use buttons and badges, and those work on Base UI. The agenda and the gallery use props that exist only in UI SDK, such as `deselectable` on the toggle group. Radix projects also need `render` changed to `asChild`.

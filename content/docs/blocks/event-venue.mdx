@@ -1,0 +1,47 @@
+---
+title: Venue
+description: "The address, how to get there, accessibility and an optional map."
+---
+
+<BlockPreview name="event-venue" height={640} />
+
+## Installation
+
+<InstallCommand name="event-venue" />
+
+## Usage
+
+```tsx
+import { EventVenue } from "@/components/eventcn/event-venue"
+```
+
+```tsx
+<EventVenue
+  venue={{
+    name: "Warehouse Seven",
+    address: "Dock Street 7, by the river",
+    city: "Lisbon, Portugal",
+    mapUrl: "https://www.openstreetmap.org/",
+    directions: [{ title: "Tram", description: "Get off at the docks." }],
+    accessibility: ["Step-free entrance and lifts"],
+  }}
+/>
+```
+
+The map is optional because embedded maps load third-party scripts and cookies. `mapUrl` alone is a plain link.
+
+## Props
+
+| Prop | Type | What it does |
+| ---- | ---- | ------------ |
+| `venue` | `EventVenue` | Set `embedUrl` to show a map beside the address. |
+| `title` | `ReactNode` | Replaces the section title. |
+| `description` | `ReactNode` | A paragraph under the title. |
+| `locale` | `"en" \| "pt-BR"` | Language of the labels and dates. English by default. |
+| `labels` | `Partial<EventLabels>` | Replaces any label. See [Labels](/docs/labels). |
+
+Other props go to the root element.
+
+## Code
+
+<BlockSource name="event-venue" />
